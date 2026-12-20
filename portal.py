@@ -1,10 +1,10 @@
 """Open predefined groups of websites in the default browser.
 
 Usage:
-    python website_automator.py <set_name>           open one set in new tabs
-    python website_automator.py <set_name> window    open one set in a new window
-    python website_automator.py all                  open every set
-    python website_automator.py random               open one random set
+    python portal.py <set_name>           open one set in new tabs
+    python portal.py <set_name> window    open one set in a new window
+    python portal.py all                  open every set
+    python portal.py random               open one random set
 
 Run without arguments to list the available sets.
 """
@@ -65,23 +65,23 @@ def open_all(new_wind):
     """
     # SET_URLS.values() gives only the VALUES of the dictionary, i.e. the
     # URL lists: ["https://google.com/"], ["https://youtube.com/"], ...
-    # So `url` here is a whole list, not a single URL string.
-    for url in SET_URLS.values():
-        open_webpages(url, new_wind)
+    # So `urls` here is a whole list of URLs, not a single URL string.
+    for urls in SET_URLS.values():
+        open_webpages(urls, new_wind)
 
 
 def random_set(new_wind):
     """Pick one set at random and open all of its URLs."""
     # Step 1: collect the set names.
-    # Looping over a dictionary directly gives its KEYS, so `url` here is a
-    # set name like "work", not a URL. After the loop:
-    #   random_list == ["work", "personal", "chess", "insta"]
-    random_list = []
-    for url in SET_URLS:
-        random_list.append(url)
+    # Looping over a dictionary directly gives its KEYS, so `set_name` here
+    # is a set name like "work", not a URL. After the loop:
+    #   set_names == ["work", "personal", "chess", "insta"]
+    set_names = []
+    for set_name in SET_URLS:
+        set_names.append(set_name)
 
     # Step 2: pick one set name at random, e.g. "chess".
-    rand_choice = random.choice(random_list)
+    rand_choice = random.choice(set_names)
 
     # Step 3: use that name as a key to get its URL list, then open it.
     #   SET_URLS["chess"] -> ["https://lichess.org/"]
@@ -99,10 +99,10 @@ def main():
     # sys.argv is a LIST of strings: the words typed in the terminal.
     # Python fills it automatically when the script starts.
     #
-    #   Command typed                              sys.argv
-    #   python website_automator.py                ["website_automator.py"]
-    #   python website_automator.py chess          ["website_automator.py", "chess"]
-    #   python website_automator.py chess window   ["website_automator.py", "chess", "window"]
+    #   Command typed                       sys.argv
+    #   python portal.py                    ["portal.py"]
+    #   python portal.py chess              ["portal.py", "chess"]
+    #   python portal.py chess window       ["portal.py", "chess", "window"]
     #
     #   sys.argv[0] -> always the script name
     #   sys.argv[1] -> first word after it  (the set name)
@@ -118,8 +118,8 @@ def main():
     if len(sys.argv) < 2:
         print("Choose one of the below sets!")
         # Looping over the dictionary gives its keys (the set names).
-        for url in SET_URLS:
-            print(url)
+        for name in SET_URLS:
+            print(name)
         sys.exit(1)
 
     # --- 2. Read the set name -------------------------------------------
@@ -152,8 +152,8 @@ def main():
         # name that isn't a set, so the program prints a message instead
         # of crashing with a KeyError on SET_URLS[set_name] below.
         print("Not available set! Choose one of the below sets!")
-        for url in SET_URLS:
-            print(url)
+        for name in SET_URLS:
+            print(name)
     else:
         # A valid set name: look up its URL list and open it.
         #   SET_URLS["chess"] -> ["https://lichess.org/"]
@@ -165,7 +165,7 @@ def main():
 # ENTRY POINT
 # ---------------------------------------------------------------------------
 # __name__ is "__main__" only when this file is run directly
-# (python website_automator.py ...). If another file imports it, __name__
+# (python portal.py ...). If another file imports it, __name__
 # is the module name instead, so main() doesn't run automatically.
 if __name__ == "__main__":
     main()
